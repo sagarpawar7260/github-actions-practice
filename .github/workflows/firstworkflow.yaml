@@ -1,4 +1,4 @@
-name: My First Workflow
+name: Sequential Pipeline
 
 on:
   push:
@@ -6,15 +6,23 @@ on:
       - main
 
 jobs:
-  first-job:
+
+  test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Welcome
-        run: echo "Hello Sagar!"
+      - name: Testing
+        run: echo "Testing application"
 
-      - name: Current Directory
-        run: pwd
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Building
+        run: echo "Building application"
 
-      - name: List Files
-        run: ls -la
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploying
+        run: echo "Deploying application"

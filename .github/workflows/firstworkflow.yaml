@@ -1,11 +1,20 @@
-name: Manual Workflow
+name: Variables and Secrets Demo
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
-  deploy:
+  demo:
     runs-on: ubuntu-latest
     steps:
-      - name: Manual Deployment
-        run: echo "Deployment started manually"
+      - name: Display Application Name
+        run: echo "Application is $APP_NAME"
+        env:
+          APP_NAME: ${{ vars.APP_NAME }}
+
+      - name: Display Docker Username
+        run: echo "Docker username is $DOCKER_USERNAME"
+        env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}

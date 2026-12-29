@@ -1,9 +1,7 @@
 name: Sequential Pipeline
 
-on:
-  push:
-    branches:
-      - main
+on: 
+  workflow-dispatch: 
 
 jobs:
 

@@ -1,26 +1,11 @@
-name: Sequential Pipeline
+name: Manual Workflow
 
-on: 
-  workflow-dispatch: 
+on:
+  workflow_dispatch:
 
 jobs:
-
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Testing
-        run: echo "Testing application"
-
-  build:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Building
-        run: echo "Building application"
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Deploying
-        run: echo "Deploying application"
+      - name: Manual Deployment
+        run: echo "Deployment started manually"
